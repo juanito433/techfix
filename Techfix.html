@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHFIX Solutions | IT & Seguridad</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Microanimación para el ícono de CCTV */
+        .cctv-icon {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover .cctv-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* Prevención de desbordamiento de imágenes */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==========================================
+           CLASES DE ANIMACIÓN AL SCROLL (REUTILIZABLES)
+           ========================================== */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        /* Estado activo cuando entran en pantalla */
+        .reveal-up.active, 
+        .reveal-left.active, 
+        .reveal-right.active {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        /* Retrasos para efectos en cascada (Grid) */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-bold tracking-tight text-slate-900">TECH<span class="text-cyan-600">FIX</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#servicios" class="text-slate-600 hover:text-cyan-600 px-3 py-2 text-sm font-medium transition-colors">Servicios</a>
+                        <a href="#cctv" class="text-slate-600 hover:text-cyan-600 px-3 py-2 text-sm font-medium transition-colors">Seguridad CCTV</a>
+                        <a href="#testimonios" class="text-slate-600 hover:text-cyan-600 px-3 py-2 text-sm font-medium transition-colors">Testimonios</a>
+                        <a href="#contacto" class="bg-slate-900 text-white hover:bg-slate-800 px-5 py-2.5 rounded-none text-sm font-medium transition-colors border border-slate-900">Soporte Técnico</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. SECCIÓN HERO -->
+    <main class="pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pb-32 px-6 max-w-7xl mx-auto overflow-hidden">
+        <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 text-center lg:text-left reveal-left">
+                <p class="text-sm font-semibold tracking-widest text-cyan-600 uppercase mb-4">Soporte IT & Seguridad Corporativa</p>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+                    Tu Tecnología, <br class="hidden lg:block">Nuestra Prioridad.
+                </h1>
+                <p class="mt-4 text-lg text-slate-600 mb-10 max-w-2xl mx-auto lg:mx-0">
+                    Mantenemos tu mundo digital funcionando y seguro. Reparación experta, soporte técnico ininterrumpido y sistemas de vigilancia de última generación.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#contacto" class="inline-flex justify-center items-center px-8 py-4 bg-cyan-600 text-white font-medium hover:bg-cyan-700 transition-colors duration-300">
+                        SOLICITAR SOPORTE AHORA
+                    </a>
+                    <a href="#cctv" class="inline-flex justify-center items-center px-8 py-4 bg-transparent border-2 border-slate-900 text-slate-900 font-medium hover:bg-slate-50 transition-colors duration-300">
+                        VER CATÁLOGO CCTV
+                    </a>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-6 mt-16 lg:mt-0 relative reveal-right delay-200">
+                <div class="aspect-[4/3] bg-slate-200 w-full flex items-center justify-center border border-slate-300 overflow-hidden">
+                    <span class="text-slate-500 font-medium tracking-wide"><img src="./images/1.png" alt="" class="w-full h-full object-cover"></span>
+                </div>
+                <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-cyan-600/10 border border-cyan-600/20 -z-10 hidden sm:block"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 2. SECCIÓN DE SERVICIOS -->
+    <section id="servicios" class="py-24 bg-white border-y border-slate-200 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Soluciones Integrales de TI</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Intervenciones precisas y mantenimiento proactivo para garantizar el rendimiento de tu infraestructura.</p>
+            </div>
+
+            <!-- Grid 2x2 con delays en cascada -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Tarjeta 1 -->
+                <div class="service-card group p-10 bg-slate-50 border border-slate-200 hover:border-cyan-600 transition-colors duration-300 reveal-up">
+                    <div class="w-14 h-14 bg-white border border-slate-200 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 uppercase tracking-wide text-sm">Reparación de PC & Laptop</h3>
+                    <p class="text-slate-600 leading-relaxed">Diagnóstico profundo, reparación a nivel componente, cambio de periféricos y optimización extrema.</p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="service-card group p-10 bg-slate-50 border border-slate-200 hover:border-cyan-600 transition-colors duration-300 reveal-up delay-100">
+                    <div class="w-14 h-14 bg-white border border-slate-200 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 uppercase tracking-wide text-sm">Soporte Técnico de IT</h3>
+                    <p class="text-slate-600 leading-relaxed">Asistencia remota y presencial. Configuración de redes locales y resolución de fallos de software.</p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="service-card group p-10 bg-slate-50 border border-slate-200 hover:border-cyan-600 transition-colors duration-300 relative overflow-hidden reveal-up delay-200">
+                    <div class="w-14 h-14 bg-white border border-slate-200 flex items-center justify-center mb-6 z-10 relative">
+                        <svg class="w-7 h-7 text-slate-900 cctv-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 uppercase tracking-wide text-sm z-10 relative">Instalación de CCTV & Seguridad</h3>
+                    <p class="text-slate-600 leading-relaxed z-10 relative">Sistemas de videovigilancia IP, monitoreo remoto desde dispositivos móviles y control biométrico.</p>
+                    <div class="absolute inset-0 bg-cyan-600/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out"></div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="service-card group p-10 bg-slate-50 border border-slate-200 hover:border-cyan-600 transition-colors duration-300 reveal-up delay-300">
+                    <div class="w-14 h-14 bg-white border border-slate-200 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3 uppercase tracking-wide text-sm">Mantenimiento de Redes & NAS</h3>
+                    <p class="text-slate-600 leading-relaxed">Gestión de infraestructura de red, implementación de copias de seguridad automatizadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN CCTV FOCUS -->
+    <section id="cctv" class="bg-slate-900 text-white py-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+            
+            <div class="mb-12 lg:mb-0 reveal-left">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">Protege lo que Importa:<br><span class="text-cyan-400">CCTV Avanzado.</span></h2>
+                <p class="text-lg text-slate-300 mb-8 border-l-2 border-cyan-500 pl-4">
+                    Monitoreo remoto 24/7. Seguridad sin interrupciones. Mantén el control total de tus instalaciones desde tu smartphone.
+                </p>
+                <ul class="space-y-4 mb-10 text-slate-300">
+                    <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Instalación sin cableado expuesto.</li>
+                    <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Alertas por detección de movimiento.</li>
+                    <li class="flex items-center"><svg class="w-5 h-5 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Almacenamiento local o en la nube.</li>
+                </ul>
+                <button class="bg-cyan-600 hover:bg-cyan-500 text-white px-8 py-4 font-medium transition-colors duration-300">
+                    EXPLORAR SOLUCIONES CCTV
+                </button>
+            </div>
+
+            <!-- Composición Visual -->
+            <div class="relative reveal-right delay-200">
+                <div class="aspect-video bg-slate-800 border border-slate-700 flex items-center justify-center">
+                    <span class="text-slate-500 text-sm"><img src="./images/2.png" alt="" class="w-full h-full object-cover"></span>
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-48 h-64 bg-slate-950 border border-slate-700 p-2 hidden sm:block">
+                    <div class="w-full h-full border border-slate-800 bg-slate-900 flex flex-col">
+                        <div class="h-6 border-b border-slate-800 flex items-center px-2"><span class="text-[10px] text-slate-400">Live View</span></div>
+                        <div class="flex-1 flex items-center justify-center"><span class="text-slate-600 text-xs text-center px-2"><img src="./images/3.png" alt="" class="w-full h-full object-cover"></span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE TESTIMONIOS -->
+    <section id="testimonios" class="py-24 bg-slate-50 px-6 border-b border-slate-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-slate-900 mb-16 reveal-up">Confianza Técnica Comprobada</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 border border-slate-200 reveal-up">
+                    <p class="text-slate-600 italic mb-6">"¡TECHFIX arregló mi laptop en tiempo récord! El diagnóstico fue claro, sin rodeos."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-slate-200 flex items-center justify-center mr-4"><span class="text-[10px] text-slate-500"><img src="./images/4.png" alt="" class="w-full h-full object-cover"></span></div>
+                        <div>
+                            <p class="text-slate-900 font-bold text-sm">Alejandro Gómez</p>
+                            <p class="text-slate-500 text-xs uppercase tracking-wide">Arquitecto</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 border border-slate-200 reveal-up delay-100">
+                    <p class="text-slate-600 italic mb-6">"CCTV increíblemente instalado y configurado. La aplicación móvil funciona perfecto."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-slate-200 flex items-center justify-center mr-4"><span class="text-[10px] text-slate-500"><img src="./images/5.png" alt="" class="w-full h-full object-cover"></span></div>
+                        <div>
+                            <p class="text-slate-900 font-bold text-sm">Sofía López</p>
+                            <p class="text-slate-500 text-xs uppercase tracking-wide">Dueña de Boutique</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 border border-slate-200 reveal-up delay-200">
+                    <p class="text-slate-600 italic mb-6">"Soporte técnico impecable para nuestra red. Resolvieron nuestros cuellos de botella."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-slate-200 flex items-center justify-center mr-4"><span class="text-[10px] text-slate-500"><img src="./images/6.png" alt="" class="w-full h-full object-cover"></span></div>
+                        <div>
+                            <p class="text-slate-900 font-bold text-sm">Martín Rodríguez</p>
+                            <p class="text-slate-500 text-xs uppercase tracking-wide">Gerente de IT</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACTO Y FOOTER -->
+    <footer id="contacto" class="bg-white pt-24 pb-12 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
+                
+                <div class="reveal-left">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">¿Necesitas Ayuda Técnica? Contáctanos.</h2>
+                    <p class="text-slate-600 mb-10">Ya sea para un equipo fallando, una actualización de red o un sistema de seguridad.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-slate-50 border border-slate-200 flex items-center justify-center mr-4"><svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="square" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
+                            <div><p class="text-sm font-bold text-slate-900 uppercase">Ubicación</p><p class="text-slate-600">456 Innovate St, Tech City.</p></div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-slate-50 border border-slate-200 flex items-center justify-center mr-4"><svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+                            <div><p class="text-sm font-bold text-slate-900 uppercase">Email Corporativo</p><p class="text-slate-600">service@techfix.dev</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-8 border border-slate-200 reveal-right delay-200">
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Nombre Completo</label>
+                            <input type="text" class="w-full px-4 py-3 bg-white border border-slate-300 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Correo Electrónico</label>
+                            <input type="email" class="w-full px-4 py-3 bg-white border border-slate-300 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Mensaje</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-white border border-slate-300 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"></textarea>
+                        </div>
+                        <button type="button" class="w-full bg-slate-900 text-white font-medium px-4 py-4 hover:bg-cyan-600 transition-colors duration-300">
+                            ENVIAR SOLICITUD
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+                <p>&copy; 2026 TECHFIX Solutions. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGICA DE ANIMACIÓN AL SCROLL CONTINUO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Configuramos el observador
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                     
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+            
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
